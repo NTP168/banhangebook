@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Be Vietnam Pro", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  --color-ink: #08080f;
+  --color-paper: #faf9f5;
+  --color-red-primary: #c8502a;
+  --color-red-secondary: #e05c32;
+  --color-blue-primary: #1a6b8a;
+  --color-green-primary: #3d9460;
+  --color-gold-primary: #c99a2e;
+  --color-muted-primary: #6b6560;
+  --color-light-primary: #f0ece4;
+  --color-border-primary: #ddd8cf;
+  --color-vcb-primary: #005f30;
+  --color-vcb-secondary: #007a3d;
+}
+
+@layer base {
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    line-height: 1.7;
+  }
+
+  /* Noise texture */
+  body::before {
+    content: '';
+    @apply fixed inset-0 pointer-events-none z-0 opacity-40;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+}
+
+@layer utilities {
+  .reveal {
+    @apply opacity-0 translate-y-6 transition-all duration-700 ease-out;
+  }
+  .reveal.visible {
+    @apply opacity-100 translate-y-0;
+  }
+}
